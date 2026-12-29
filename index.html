@@ -209,6 +209,10 @@ h2{background:none;color:var(--white);transform:none;letter-spacing:.01em}
 .rv.in{opacity:1;translate:none}
 @media(min-width:761px) and (max-height:860px){.stage .ransom{font-size:clamp(3.6rem,12svh,9.5rem)}.panel .wave{height:36px;margin-top:6px}.bigplay{width:50px;height:50px}.row{padding-top:4px;padding-bottom:4px}.row img{width:32px;height:32px}.crate{width:min(100%,560px,56svh)}}
 @media(prefers-reduced-motion:reduce){.cov,.playing .eq i{animation:none}.rv{opacity:1;translate:none}}
+/* pieces stay where they are placed */
+.pc{cursor:auto;touch-action:auto}.pc:active{cursor:auto}
+.rv,.rv.in{translate:none}
+@media(hover:none){figure.free:hover{scale:1;box-shadow:5px 9px 18px #0006}.pc.cut:hover img,.cutfree:hover img{transform:none}.stick:hover{transform:rotate(-3deg)}.row:hover{padding-left:10px}}
 </style>
 </head>
 <body>
@@ -261,12 +265,6 @@ $("#vol").oninput=e=>a.volume=+e.target.value;
 function lang(v){$$(".l").forEach(e=>e.hidden=e.lang!==v);$("#b-fr").setAttribute("aria-pressed",v==="fr");$("#b-en").setAttribute("aria-pressed",v==="en");document.documentElement.lang=v}
 $("#b-fr").onclick=()=>lang("fr");$("#b-en").onclick=()=>lang("en");
 $$(".ph").forEach(b=>b.onclick=()=>{$("#bigimg").src="img/"+b.dataset.photo+".jpg";$("#big").showModal()});
-/* drag photos and flyers; a short tap still works as a click */
-(()=>{let top=5,d=null,swallow=false;
-addEventListener("pointerdown",e=>{const p=e.target.closest(".pc");if(!p)return;swallow=false;d={p,x:e.clientX,y:e.clientY,dx:parseFloat(p.style.getPropertyValue("--dx"))||0,dy:parseFloat(p.style.getPropertyValue("--dy"))||0,m:false}});
-addEventListener("pointermove",e=>{if(!d)return;const x=e.clientX-d.x,y=e.clientY-d.y;if(!d.m&&Math.hypot(x,y)<8)return;d.m=swallow=true;d.p.style.zIndex=Math.min(++top,30);d.p.style.setProperty("--dx",d.dx+x+"px");d.p.style.setProperty("--dy",d.dy+y+"px")});
-for(const n of["pointerup","pointercancel"])addEventListener(n,()=>d=null);
-addEventListener("click",e=>{if(swallow&&e.target.closest(".pc")){e.stopPropagation();e.preventDefault()}swallow=false},true)})();
 if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
 $$(".sheet,.art>*,.strip,.wall h2,.flyer,.back p,.back .stick").forEach((e,i)=>{e.classList.add("rv");e.style.transitionDelay=(i%5)*60+"ms";io.observe(e)})}
 const links=$$(".dock nav a");
